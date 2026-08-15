@@ -1,0 +1,16 @@
+com\bookapp\model\DataStore.class
+com\bookapp\model\EntradaBiblioteca.class
+com\bookapp\model\Resena.class
+com\bookapp\ui\UIConstants.class
+com\bookapp\ui\LibroDetalleView.class
+com\bookapp\ui\ConfiguracionView.class
+com\bookapp\ui\MainView.class
+com\bookapp\model\ActividadFeed$Tipo.class
+com\bookapp\ui\BuscadorView.class
+com\bookapp\model\ActividadFeed.class
+com\bookapp\ui\AgregarLibroView.class
+com\bookapp\ui\FeedView.class
+com\bookapp\model\Libro.class
+com\bookapp\model\Usuario.class
+com\bookapp\Main.class
+com\bookapp\ui\PerfilView.class
