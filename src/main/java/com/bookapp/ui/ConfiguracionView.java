@@ -50,11 +50,12 @@ public class ConfiguracionView extends VBox {
         VBox tarjetaApariencia = seccionApariencia();
         VBox tarjetaCuenta = seccionCuenta();
 
-        getChildren().addAll(volverBtn, titulo, subtitulo, tarjetaApariencia, tarjetaCuenta);
+        getChildren().addAll(volverBtn, titulo, subtitulo, UIConstants.espaciador(4),
+                tarjetaApariencia, tarjetaCuenta);
     }
 
     private VBox seccionApariencia() {
-        Label encabezado = UIConstants.subtitulo("Apariencia");
+        Label encabezado = UIConstants.subtitulo("🎨 Apariencia");
 
         Label ayudaTema = UIConstants.textoGris(
                 "El modo oscuro reduce el brillo de la pantalla; útil en ambientes con poca luz. "
@@ -63,9 +64,10 @@ public class ConfiguracionView extends VBox {
 
         actualizarTextoToggle();
         toggleTema.setSelected(UIConstants.isModoOscuro());
-        toggleTema.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; "
-                + "-fx-padding: 9 18 9 18; -fx-cursor: hand; -fx-background-color: "
-                + UIConstants.COLOR_PRIMARIO_CLARO + "; -fx-text-fill: " + UIConstants.COLOR_PRIMARIO + ";");
+        toggleTema.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 20; "
+                + "-fx-padding: 11 22 11 22; -fx-cursor: hand; -fx-background-color: "
+                + (UIConstants.isModoOscuro() ? UIConstants.GRADIENTE_PRIMARIO : UIConstants.COLOR_PRIMARIO_CLARO)
+                + "; -fx-text-fill: " + (UIConstants.isModoOscuro() ? "white" : UIConstants.COLOR_PRIMARIO) + ";");
         toggleTema.setOnAction(e -> {
             mainView.aplicarTema(toggleTema.isSelected());
             // La vista se reconstruye desde MainView; este listener no necesita hacer más.
@@ -88,7 +90,7 @@ public class ConfiguracionView extends VBox {
 
     private VBox seccionCuenta() {
         Usuario actual = DataStore.getInstancia().getUsuarioActual();
-        Label encabezado = UIConstants.subtitulo("Cuenta");
+        Label encabezado = UIConstants.subtitulo("👤 Cuenta");
 
         Label nombre = new Label(actual.getNombre() + "  (@" + actual.getUsername() + ")");
         nombre.setStyle(UIConstants.FUENTE_NORMAL);

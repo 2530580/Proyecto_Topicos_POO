@@ -52,21 +52,24 @@ public class LibroDetalleView extends VBox {
 
     private VBox construirEncabezado(Libro libro) {
         StackPane portada = new StackPane();
-        portada.setMinSize(130, 180);
-        portada.setMaxSize(130, 180);
-        portada.setStyle("-fx-background-color: " + libro.getColorPortada() + "; -fx-background-radius: 8;");
+        portada.setMinSize(140, 195);
+        portada.setMaxSize(140, 195);
+        portada.setStyle("-fx-background-color: linear-gradient(to bottom right, " + libro.getColorPortada()
+                + ", derive(" + libro.getColorPortada() + ", -30%)); -fx-background-radius: 10; "
+                + "-fx-effect: dropshadow(gaussian, " + UIConstants.COLOR_SOMBRA + ", 14, 0, 0, 5);");
         Label inicial = new Label(libro.getInicialPortada());
-        inicial.setStyle("-fx-text-fill: white; -fx-font-size: 46px; -fx-font-weight: bold;");
+        inicial.setStyle("-fx-text-fill: white; -fx-font-size: 50px; -fx-font-weight: bold;");
         portada.getChildren().add(inicial);
 
         Label titulo = UIConstants.titulo(libro.getTitulo());
         titulo.setWrapText(true);
         Label autor = new Label("de " + libro.getAutor());
         autor.setStyle(UIConstants.FUENTE_NORMAL);
-        Label genero = UIConstants.textoGris(libro.getGenero());
+        HBox filaGenero = new HBox(UIConstants.chip(libro.getGenero()));
+        filaGenero.setAlignment(Pos.CENTER_LEFT);
 
         Label estrellas = new Label(UIConstants.estrellas(libro.getCalificacionPromedio()));
-        estrellas.setStyle("-fx-text-fill: " + UIConstants.COLOR_ESTRELLA + "; -fx-font-size: 18px;");
+        estrellas.setStyle("-fx-text-fill: " + UIConstants.COLOR_ESTRELLA + "; -fx-font-size: 19px;");
         Label promedio = UIConstants.textoGris(String.format("%.1f de 5  ·  %d reseña(s)",
                 libro.getCalificacionPromedio(), libro.getResenas().size()));
         HBox filaCalificacion = new HBox(8, estrellas, promedio);
@@ -75,12 +78,13 @@ public class LibroDetalleView extends VBox {
         Button calificarBtn = UIConstants.botonPrimario("★ Calificar / reseñar este libro");
         calificarBtn.setOnAction(e -> mainView.mostrarFormularioAgregar(libro));
 
-        VBox textos = new VBox(6, titulo, autor, genero, filaCalificacion, calificarBtn);
+        VBox textos = new VBox(8, titulo, autor, filaGenero, filaCalificacion,
+                UIConstants.espaciador(4), calificarBtn);
 
-        HBox caja = new HBox(20, portada, textos);
+        HBox caja = new HBox(22, portada, textos);
         caja.setAlignment(Pos.TOP_LEFT);
         caja.setStyle(UIConstants.ESTILO_TARJETA);
-        caja.setPadding(new Insets(18));
+        caja.setPadding(new Insets(20));
         return new VBox(caja);
     }
 
@@ -115,8 +119,8 @@ public class LibroDetalleView extends VBox {
         comentario.setStyle(UIConstants.FUENTE_NORMAL);
         comentario.setWrapText(true);
 
-        VBox tarjeta = new VBox(6, encabezado, estrellas, comentario);
-        tarjeta.setStyle(UIConstants.ESTILO_TARJETA);
+        VBox tarjeta = new VBox(8, encabezado, estrellas, comentario);
+        tarjeta.setStyle(UIConstants.ESTILO_TARJETA_PLANA);
         return tarjeta;
     }
 }

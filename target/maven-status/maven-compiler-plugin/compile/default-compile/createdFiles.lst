@@ -3,6 +3,7 @@ com\bookapp\model\EntradaBiblioteca.class
 com\bookapp\model\Resena.class
 com\bookapp\ui\UIConstants.class
 com\bookapp\ui\LibroDetalleView.class
+com\bookapp\ui\FeedView$1.class
 com\bookapp\ui\ConfiguracionView.class
 com\bookapp\ui\MainView.class
 com\bookapp\model\ActividadFeed$Tipo.class

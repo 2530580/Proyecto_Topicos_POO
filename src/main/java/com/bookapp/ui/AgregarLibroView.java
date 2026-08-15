@@ -78,7 +78,7 @@ public class AgregarLibroView extends VBox {
         VBox formulario = new VBox(18);
         formulario.setMaxWidth(560);
         formulario.setStyle(UIConstants.ESTILO_TARJETA);
-        formulario.setPadding(new Insets(22));
+        formulario.setPadding(new Insets(26));
 
         // --- Selección: libro existente vs. libro nuevo ---
         ToggleGroup grupoTipo = new ToggleGroup();
@@ -140,8 +140,10 @@ public class AgregarLibroView extends VBox {
             ToggleButton estrella = new ToggleButton("☆");
             estrella.setUserData(i);
             estrella.setToggleGroup(grupoEstrellas);
-            estrella.setStyle("-fx-font-size: 22px; -fx-background-color: transparent; -fx-text-fill: "
-                    + UIConstants.COLOR_ESTRELLA + "; -fx-cursor: hand;");
+            estrella.setStyle("-fx-font-size: 28px; -fx-background-color: transparent; -fx-text-fill: "
+                    + UIConstants.COLOR_ESTRELLA + "; -fx-cursor: hand; -fx-padding: 0 2 0 2;");
+            estrella.setOnMouseEntered(e -> previsualizarEstrellas((int) estrella.getUserData()));
+            estrella.setOnMouseExited(e -> actualizarEstrellas());
             estrella.selectedProperty().addListener((obs, old, sel) -> actualizarEstrellas());
             filaEstrellas.getChildren().add(estrella);
         }
@@ -156,10 +158,13 @@ public class AgregarLibroView extends VBox {
         comentarioArea.setPromptText("¿Qué te pareció? (opcional)");
         comentarioArea.setPrefRowCount(3);
         comentarioArea.setWrapText(true);
+        comentarioArea.setStyle("-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: "
+                + UIConstants.COLOR_BORDE + ";");
 
         estadoBiblioteca.getItems().addAll(EntradaBiblioteca.LEIDO, EntradaBiblioteca.LEYENDO, EntradaBiblioteca.POR_LEER);
         estadoBiblioteca.setValue(EntradaBiblioteca.LEIDO);
         estadoBiblioteca.setMaxWidth(Double.MAX_VALUE);
+        estadoBiblioteca.setStyle("-fx-background-radius: 8; -fx-border-radius: 8;");
 
         VBox seccionCalificacion = new VBox(8,
                 UIConstants.subtitulo("Tu calificación"),
@@ -178,7 +183,10 @@ public class AgregarLibroView extends VBox {
             mainView.mostrarPantalla(MainView.FEED);
         });
 
-        guardarBtn.setOnAction(e -> guardar());
+        guardarBtn.setOnAction(e -> {
+            UIConstants.animarPop(guardarBtn);
+            guardar();
+        });
 
         HBox filaBotones = new HBox(10, cancelarBtn, guardarBtn);
         filaBotones.setAlignment(Pos.CENTER_RIGHT);
@@ -219,6 +227,15 @@ public class AgregarLibroView extends VBox {
     private void actualizarEstrellas() {
         Toggle seleccionado = grupoEstrellas.getSelectedToggle();
         int valor = seleccionado == null ? 0 : (int) seleccionado.getUserData();
+        pintarEstrellas(valor);
+    }
+
+    /** Vista previa al pasar el mouse sobre una estrella, antes de confirmar el clic. */
+    private void previsualizarEstrellas(int valor) {
+        pintarEstrellas(valor);
+    }
+
+    private void pintarEstrellas(int valor) {
         for (javafx.scene.Node nodo : filaEstrellas.getChildren()) {
             if (nodo instanceof ToggleButton) {
                 ToggleButton tb = (ToggleButton) nodo;

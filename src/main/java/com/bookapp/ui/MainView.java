@@ -81,8 +81,13 @@ public class MainView extends BorderPane {
     }
 
     private HBox construirBarraNav() {
-        Label logo = new Label("📚 Booklyn");
-        logo.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: " + UIConstants.COLOR_PRIMARIO + ";");
+        Label logoIcono = new Label("📚");
+        logoIcono.setStyle("-fx-font-size: 20px;");
+        Label logoTexto = new Label("Booklyn");
+        logoTexto.setStyle("-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: "
+                + UIConstants.COLOR_PRIMARIO + "; -fx-font-family: 'Georgia';");
+        HBox logo = new HBox(6, logoIcono, logoTexto);
+        logo.setAlignment(Pos.CENTER_LEFT);
 
         navFeedBtn = navBtn("Feed", () -> mostrarPantalla(FEED));
         navBuscarBtn = navBtn("Buscar", () -> mostrarPantalla(BUSCAR));
@@ -91,28 +96,33 @@ public class MainView extends BorderPane {
         Button agregarBtn = UIConstants.botonPrimario("+ Agregar libro");
         agregarBtn.setOnAction(e -> mostrarFormularioAgregar(null));
 
-        HBox caja = new HBox(10, logo, UIConstants.relleno(), navFeedBtn, navBuscarBtn, navPerfilBtn,
-                configBtn, agregarBtn);
+        HBox caja = new HBox(6, logo, UIConstants.relleno(), navFeedBtn, navBuscarBtn, navPerfilBtn,
+                configBtn, UIConstants.espaciador(0), agregarBtn);
         caja.setAlignment(Pos.CENTER_LEFT);
-        caja.setPadding(new Insets(14, 24, 14, 24));
-        caja.setStyle("-fx-background-color: " + UIConstants.COLOR_TARJETA + "; -fx-border-color: transparent transparent "
-                + UIConstants.COLOR_BORDE + " transparent; -fx-border-width: 0 0 1 0;");
+        caja.setPadding(new Insets(14, 28, 14, 28));
+        caja.setStyle("-fx-background-color: " + UIConstants.COLOR_TARJETA + "; "
+                + "-fx-effect: dropshadow(gaussian, " + UIConstants.COLOR_SOMBRA + ", 10, 0, 0, 2);");
         return caja;
     }
 
     private Button navBtn(String texto, Runnable accion) {
         Button b = new Button(texto);
-        b.setStyle("-fx-background-color: transparent; -fx-text-fill: " + UIConstants.COLOR_TEXTO
-                + "; -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 6 12 6 12;");
+        String base = "-fx-background-color: transparent; -fx-text-fill: " + UIConstants.COLOR_TEXTO_GRIS
+                + "; -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 7 14 7 14; -fx-background-radius: 8;";
+        b.setStyle(base);
         b.setOnAction(e -> accion.run());
         return b;
     }
 
     private HBox construirBarraEstado() {
+        Label punto = new Label("●");
+        punto.setStyle("-fx-text-fill: " + UIConstants.COLOR_EXITO + "; -fx-font-size: 9px;");
         statusLabel.setStyle(UIConstants.FUENTE_GRIS);
-        HBox caja = new HBox(statusLabel);
-        caja.setPadding(new Insets(6, 24, 6, 24));
-        caja.setStyle("-fx-background-color: " + UIConstants.COLOR_PRIMARIO_CLARO + ";");
+        HBox caja = new HBox(8, punto, statusLabel);
+        caja.setAlignment(Pos.CENTER_LEFT);
+        caja.setPadding(new Insets(7, 24, 7, 24));
+        caja.setStyle("-fx-background-color: " + UIConstants.COLOR_PRIMARIO_CLARO + "; -fx-border-color: "
+                + UIConstants.COLOR_BORDE + " transparent transparent transparent; -fx-border-width: 1 0 0 0;");
         return caja;
     }
 
@@ -135,7 +145,7 @@ public class MainView extends BorderPane {
     }
 
     private void resaltarNav(String nombre) {
-        String base = "-fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 6 12 6 12; -fx-background-radius: 6;";
+        String base = "-fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 7 14 7 14; -fx-background-radius: 8;";
         navFeedBtn.setStyle(base + estiloNav(FEED.equals(nombre)));
         navBuscarBtn.setStyle(base + estiloNav(BUSCAR.equals(nombre)));
         navPerfilBtn.setStyle(base + estiloNav(PERFIL.equals(nombre)));
@@ -144,7 +154,7 @@ public class MainView extends BorderPane {
     private String estiloNav(boolean activo) {
         return activo
                 ? "-fx-background-color: " + UIConstants.COLOR_PRIMARIO_CLARO + "; -fx-text-fill: " + UIConstants.COLOR_PRIMARIO + "; -fx-font-weight: bold;"
-                : "-fx-background-color: transparent; -fx-text-fill: " + UIConstants.COLOR_TEXTO + ";";
+                : "-fx-background-color: transparent; -fx-text-fill: " + UIConstants.COLOR_TEXTO_GRIS + ";";
     }
 
     private String nombreLegible(String nombre) {

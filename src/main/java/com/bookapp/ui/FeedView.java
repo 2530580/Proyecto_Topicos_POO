@@ -79,43 +79,68 @@ public class FeedView extends VBox {
     }
 
     private VBox construirTarjeta(ActividadFeed actividad) {
-        VBox tarjeta = new VBox(6);
-        tarjeta.setStyle(UIConstants.ESTILO_TARJETA);
+        VBox tarjeta = new VBox(8);
+        UIConstants.hacerInteractiva(tarjeta, UIConstants.ESTILO_TARJETA);
+        tarjeta.setOnMouseClicked(e -> mainView.mostrarLibro(actividad.getLibro()));
 
         Button nombreUsuarioBtn = UIConstants.botonTexto(actividad.getUsuario().getNombre());
         nombreUsuarioBtn.setStyle(nombreUsuarioBtn.getStyle() + "-fx-padding: 0;");
-        nombreUsuarioBtn.setOnAction(e -> mainView.mostrarPerfil(actividad.getUsuario()));
+        nombreUsuarioBtn.setOnAction(e -> {
+            e.consume();
+            mainView.mostrarPerfil(actividad.getUsuario());
+        });
 
+        Label iconoTipo = new Label(iconoParaTipo(actividad.getTipo()));
+        iconoTipo.setStyle("-fx-font-size: 13px;");
         Label accion = new Label(actividad.getTextoAccion());
-        accion.setStyle(UIConstants.FUENTE_NORMAL);
+        accion.setStyle(UIConstants.FUENTE_GRIS);
+        HBox filaAccion = new HBox(4, iconoTipo, accion);
+        filaAccion.setAlignment(Pos.CENTER_LEFT);
 
-        HBox encabezadoTarjeta = new HBox(6,
-                UIConstants.avatar(actividad.getUsuario().getIniciales(), 34),
-                new VBox(0, nombreUsuarioBtn, accion));
+        HBox encabezadoTarjeta = new HBox(10,
+                UIConstants.avatar(actividad.getUsuario().getIniciales(), 36),
+                new VBox(1, nombreUsuarioBtn, filaAccion));
         encabezadoTarjeta.setAlignment(Pos.CENTER_LEFT);
 
         Button tituloLibroBtn = UIConstants.botonTexto(actividad.getLibro().getTitulo());
         tituloLibroBtn.setStyle(tituloLibroBtn.getStyle() + "-fx-padding: 0; -fx-font-size: 14px;");
-        tituloLibroBtn.setOnAction(e -> mainView.mostrarLibro(actividad.getLibro()));
+        tituloLibroBtn.setOnAction(e -> {
+            e.consume();
+            mainView.mostrarLibro(actividad.getLibro());
+        });
 
         Label autor = UIConstants.textoGris("de " + actividad.getLibro().getAutor());
 
         VBox filaLibro = new VBox(2, tituloLibroBtn, autor);
 
-        VBox contenido = new VBox(4, filaLibro);
+        VBox contenido = new VBox(6, filaLibro);
+        contenido.setPadding(new Insets(0, 0, 0, 46));
 
         if (actividad.getTipo() == ActividadFeed.Tipo.RESENA) {
             Label estrellas = new Label(UIConstants.estrellas(actividad.getCalificacion()));
-            estrellas.setStyle("-fx-text-fill: " + UIConstants.COLOR_ESTRELLA + "; -fx-font-size: 13px;");
+            estrellas.setStyle("-fx-text-fill: " + UIConstants.COLOR_ESTRELLA + "; -fx-font-size: 14px;");
             Label comentario = new Label("\u201C" + actividad.getDetalle() + "\u201D");
-            comentario.setStyle(UIConstants.FUENTE_NORMAL);
+            comentario.setStyle(UIConstants.FUENTE_NORMAL + "-fx-font-style: italic;");
             comentario.setWrapText(true);
-            contenido.getChildren().addAll(estrellas, comentario);
+            VBox tarjetaComentario = new VBox(6, estrellas, comentario);
+            tarjetaComentario.setStyle("-fx-background-color: " + UIConstants.COLOR_PRIMARIO_CLARO
+                    + "; -fx-background-radius: 8; -fx-padding: 10;");
+            contenido.getChildren().add(tarjetaComentario);
         }
 
-        Label tiempo = UIConstants.textoGris(actividad.getFechaFormateada());
+        Label tiempo = UIConstants.textoGris("🕒 " + actividad.getFechaFormateada());
+        contenido.getChildren().add(tiempo);
 
-        tarjeta.getChildren().addAll(encabezadoTarjeta, contenido, tiempo);
+        tarjeta.getChildren().addAll(encabezadoTarjeta, contenido);
         return tarjeta;
+    }
+
+    private String iconoParaTipo(ActividadFeed.Tipo tipo) {
+        switch (tipo) {
+            case RESENA: return "⭐";
+            case AGREGADO_BIBLIOTECA: return "📖";
+            case NUEVO_LIBRO: return "✨";
+            default: return "";
+        }
     }
 }

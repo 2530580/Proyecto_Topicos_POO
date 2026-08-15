@@ -42,9 +42,11 @@ public class BuscadorView extends VBox {
         Label titulo = UIConstants.titulo("Buscar");
         Label subtitulo = UIConstants.textoGris("Encuentra libros por título, autor o género, o busca a otros lectores");
 
-        campoBusqueda.setPromptText("Escribe para buscar libros o usuarios...");
-        campoBusqueda.setStyle("-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 8; "
-                + "-fx-border-color: " + UIConstants.COLOR_BORDE + "; -fx-border-radius: 8;");
+        campoBusqueda.setPromptText("🔍  Escribe para buscar libros o usuarios...");
+        campoBusqueda.setStyle("-fx-font-size: 14px; -fx-padding: 12 14 12 14; -fx-background-radius: 10; "
+                + "-fx-background-color: " + UIConstants.COLOR_TARJETA + "; "
+                + "-fx-border-color: " + UIConstants.COLOR_BORDE + "; -fx-border-radius: 10; "
+                + "-fx-effect: dropshadow(gaussian, " + UIConstants.COLOR_SOMBRA + ", 10, 0, 0, 3);");
         campoBusqueda.textProperty().addListener((obs, old, nuevo) -> actualizarResultados(nuevo));
 
         etiquetaResultados.setStyle(UIConstants.FUENTE_GRIS);
@@ -103,23 +105,25 @@ public class BuscadorView extends VBox {
 
     private HBox construirFilaLibro(Libro libro) {
         javafx.scene.layout.StackPane portada = new javafx.scene.layout.StackPane();
-        portada.setMinSize(42, 56);
-        portada.setMaxSize(42, 56);
-        portada.setStyle("-fx-background-color: " + libro.getColorPortada() + "; -fx-background-radius: 4;");
+        portada.setMinSize(44, 58);
+        portada.setMaxSize(44, 58);
+        portada.setStyle("-fx-background-color: linear-gradient(to bottom right, " + libro.getColorPortada()
+                + ", derive(" + libro.getColorPortada() + ", -25%)); -fx-background-radius: 6;");
         Label inicial = new Label(libro.getInicialPortada());
-        inicial.setStyle("-fx-text-fill: white; -fx-font-weight: bold;");
+        inicial.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px;");
         portada.getChildren().add(inicial);
 
         Label titulo = new Label(libro.getTitulo());
         titulo.setStyle(UIConstants.FUENTE_NORMAL + "-fx-font-weight: bold;");
-        Label detalle = UIConstants.textoGris(libro.getAutor() + "  ·  " + libro.getGenero());
-        VBox textos = new VBox(2, titulo, detalle);
+        Label detalle = UIConstants.textoGris(libro.getAutor());
+        HBox filaDetalle = new HBox(6, detalle, UIConstants.chip(libro.getGenero()));
+        filaDetalle.setAlignment(Pos.CENTER_LEFT);
+        VBox textos = new VBox(3, titulo, filaDetalle);
 
-        HBox fila = new HBox(12, portada, textos);
+        HBox fila = new HBox(14, portada, textos);
         fila.setAlignment(Pos.CENTER_LEFT);
-        fila.setStyle(UIConstants.ESTILO_TARJETA);
+        UIConstants.hacerInteractiva(fila, UIConstants.ESTILO_TARJETA);
         fila.setOnMouseClicked(e -> mainView.mostrarLibro(libro));
-        fila.setCursor(javafx.scene.Cursor.HAND);
         return fila;
     }
 
@@ -131,9 +135,8 @@ public class BuscadorView extends VBox {
 
         HBox fila = new HBox(12, UIConstants.avatar(usuario.getIniciales(), 42), textos);
         fila.setAlignment(Pos.CENTER_LEFT);
-        fila.setStyle(UIConstants.ESTILO_TARJETA);
+        UIConstants.hacerInteractiva(fila, UIConstants.ESTILO_TARJETA);
         fila.setOnMouseClicked(e -> mainView.mostrarPerfil(usuario));
-        fila.setCursor(javafx.scene.Cursor.HAND);
         return fila;
     }
 }

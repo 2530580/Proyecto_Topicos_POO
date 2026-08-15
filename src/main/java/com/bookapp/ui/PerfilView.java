@@ -77,10 +77,12 @@ public class PerfilView extends VBox {
 
         VBox textos = new VBox(4, nombre, username, bio);
 
-        HBox caja = new HBox(16, UIConstants.avatar(usuarioMostrado.getIniciales(), 64), textos);
+        HBox caja = new HBox(18, UIConstants.avatar(usuarioMostrado.getIniciales(), 72), textos);
         caja.setAlignment(Pos.CENTER_LEFT);
-        caja.setStyle(UIConstants.ESTILO_TARJETA);
-        caja.setPadding(new Insets(18));
+        caja.setStyle("-fx-background-color: " + UIConstants.COLOR_PRIMARIO_CLARO + "; -fx-background-radius: 14; "
+                + "-fx-border-color: " + UIConstants.COLOR_BORDE + "; -fx-border-radius: 14; "
+                + "-fx-effect: dropshadow(gaussian, " + UIConstants.COLOR_SOMBRA + ", 16, 0, 0, 4);");
+        caja.setPadding(new Insets(20));
 
         encabezadoUsuario.getChildren().add(caja);
     }
@@ -99,7 +101,9 @@ public class PerfilView extends VBox {
                 }
             }
 
-            Label tituloCategoria = UIConstants.subtitulo(categoria + " (" + deEstaCategoria.size() + ")");
+            HBox tituloCategoria = new HBox(8, UIConstants.subtitulo(iconoCategoria(categoria) + " " + categoria),
+                    UIConstants.chip(String.valueOf(deEstaCategoria.size())));
+            tituloCategoria.setAlignment(Pos.CENTER_LEFT);
 
             if (deEstaCategoria.isEmpty()) {
                 VBox seccion = new VBox(8, tituloCategoria, UIConstants.textoGris("Aún no hay libros aquí."));
@@ -107,21 +111,32 @@ public class PerfilView extends VBox {
                 continue;
             }
 
-            FlowPane fila = new FlowPane(14, 14);
+            FlowPane fila = new FlowPane(16, 16);
             for (EntradaBiblioteca entrada : deEstaCategoria) {
                 fila.getChildren().add(construirTarjetaLibro(entrada.getLibro()));
             }
 
-            VBox seccion = new VBox(8, tituloCategoria, fila);
+            VBox seccion = new VBox(10, tituloCategoria, fila);
             contenidoBiblioteca.getChildren().add(seccion);
+        }
+    }
+
+    private String iconoCategoria(String categoria) {
+        switch (categoria) {
+            case EntradaBiblioteca.LEYENDO: return "📖";
+            case EntradaBiblioteca.POR_LEER: return "🕒";
+            case EntradaBiblioteca.LEIDO: return "✅";
+            default: return "";
         }
     }
 
     private VBox construirTarjetaLibro(Libro libro) {
         javafx.scene.layout.StackPane portada = new javafx.scene.layout.StackPane();
-        portada.setMinSize(90, 120);
-        portada.setMaxSize(90, 120);
-        portada.setStyle("-fx-background-color: " + libro.getColorPortada() + "; -fx-background-radius: 6;");
+        portada.setMinSize(92, 124);
+        portada.setMaxSize(92, 124);
+        portada.setStyle("-fx-background-color: linear-gradient(to bottom right, " + libro.getColorPortada()
+                + ", derive(" + libro.getColorPortada() + ", -30%)); -fx-background-radius: 8; "
+                + "-fx-effect: dropshadow(gaussian, " + UIConstants.COLOR_SOMBRA + ", 8, 0, 0, 3);");
         Label inicial = new Label(libro.getInicialPortada());
         inicial.setStyle("-fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold;");
         portada.getChildren().add(inicial);
@@ -129,11 +144,14 @@ public class PerfilView extends VBox {
         Label titulo = new Label(libro.getTitulo());
         titulo.setStyle(UIConstants.FUENTE_NORMAL + "-fx-font-weight: bold;");
         titulo.setWrapText(true);
-        titulo.setMaxWidth(90);
+        titulo.setMaxWidth(92);
 
-        VBox caja = new VBox(6, portada, titulo);
-        caja.setMaxWidth(90);
+        VBox caja = new VBox(8, portada, titulo);
+        caja.setMaxWidth(92);
         caja.setStyle("-fx-cursor: hand;");
+        caja.setCursor(javafx.scene.Cursor.HAND);
+        caja.setOnMouseEntered(e -> portada.setTranslateY(-3));
+        caja.setOnMouseExited(e -> portada.setTranslateY(0));
         caja.setOnMouseClicked(e -> mainView.mostrarLibro(libro));
         return caja;
     }
